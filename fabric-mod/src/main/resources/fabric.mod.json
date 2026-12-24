@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "cyberware",
+  "version": "${version}",
+  "name": "Cyberware",
+  "description": "Cyberpunk-Implantate: Arme, Skelett, Gehirn. Ripperdoc, Fixer, Cyberpsychose. Rein serverseitig.",
+  "authors": ["Cyberware"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.cyberware.fabric.CyberwareMod"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

@@ -1,0 +1,22 @@
+name: Cyberware
+version: '${version}'
+main: dev.cyberware.paper.CyberwarePlugin
+api-version: '1.21.11'
+description: Cyberpunk-Implantate mit PvP-Faehigkeiten, Ripperdoc-Shop und Fixer-Jobs.
+commands:
+  cyber:
+    description: Status und aktive Faehigkeiten
+    usage: /cyber [status|activate <implantat>]
+  ripperdoc:
+    description: Ripperdoc-Shop
+    usage: /ripperdoc [buy|remove <id>|therapy]
+  fixer:
+    description: Fixer-Jobs
+    usage: /fixer [accept|complete]
+  cyberware:
+    description: Admin
+    usage: /cyberware <npc ripperdoc|fixer | give <spieler> <eddies> | reload>
+    permission: cyberware.admin
+permissions:
+  cyberware.admin:
+    default: op
