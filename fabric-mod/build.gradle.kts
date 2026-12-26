@@ -1,7 +1,6 @@
 plugins {
-    id("fabric-loom") version providers.gradleProperty("loom_version").get()
+    id("fabric-loom") version "1.14-SNAPSHOT"
 }
-
 group = "dev.cyberware"
 version = providers.gradleProperty("mod_version").get()
 base.archivesName.set("cyberware-fabric")
