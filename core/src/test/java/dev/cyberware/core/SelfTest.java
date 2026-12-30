@@ -46,11 +46,11 @@ public class SelfTest {
         Path f = Files.createTempFile("cw", ".properties");
         StateStore st = new StateStore(f);
         PlayerState p = st.get(s.id);
-        p.installed.addAll(s.installed); p.humanity = 33; p.eddies = 777; p.jobActive = true; p.jobKills = 3;
+        p.installed.addAll(s.installed); p.humanity = 33; p.eddies = 777; p.jobActive = true; p.jobKills = 3; p.wins = 5; p.losses = 2;
         st.save();
         StateStore st2 = new StateStore(f); st2.load();
         PlayerState q = st2.get(s.id);
-        check(q.humanity == 33 && q.eddies == 777 && q.jobKills == 3 && q.jobActive && q.installed.equals(p.installed), "roundtrip");
+        check(q.humanity == 33 && q.eddies == 777 && q.jobKills == 3 && q.wins == 5 && q.losses == 2 && q.jobActive && q.installed.equals(p.installed), "roundtrip");
         check(Implant.byId("SANDEVISTAN").isPresent() && Implant.byId("nope").isEmpty(), "byId");
         System.out.println("OK: " + checks + " checks passed");
     }

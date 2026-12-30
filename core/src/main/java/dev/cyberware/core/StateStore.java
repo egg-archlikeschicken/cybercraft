@@ -37,6 +37,8 @@ public final class StateStore {
             s.eddies = intOf(p, uuid + ".eddies", Rules.START_EDDIES);
             s.jobActive = Boolean.parseBoolean(p.getProperty(uuid + ".jobActive", "false"));
             s.jobKills = intOf(p, uuid + ".jobKills", 0);
+            s.wins = intOf(p, uuid + ".wins", 0);
+            s.losses = intOf(p, uuid + ".losses", 0);
             String list = p.getProperty(uuid + ".installed", "");
             for (String part : list.split(",")) Implant.byId(part).ifPresent(s.installed::add);
             states.put(id, s);
@@ -51,6 +53,8 @@ public final class StateStore {
             p.setProperty(u + ".eddies", Integer.toString(s.eddies));
             p.setProperty(u + ".jobActive", Boolean.toString(s.jobActive));
             p.setProperty(u + ".jobKills", Integer.toString(s.jobKills));
+            p.setProperty(u + ".wins", Integer.toString(s.wins));
+            p.setProperty(u + ".losses", Integer.toString(s.losses));
             StringBuilder sb = new StringBuilder();
             for (Implant i : s.installed) { if (sb.length() > 0) sb.append(','); sb.append(i.id()); }
             p.setProperty(u + ".installed", sb.toString());

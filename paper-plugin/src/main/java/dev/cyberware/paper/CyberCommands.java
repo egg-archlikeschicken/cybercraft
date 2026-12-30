@@ -13,8 +13,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Villager;
-import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,6 +32,7 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
             case "cyber" -> cyber(p, args);
             case "ripperdoc" -> ripperdoc(p, args);
             case "fixer" -> fixer(p, args);
+            case "guide" -> guide(p, args);
             default -> { return false; }
         }
         return true;
@@ -43,7 +42,7 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
         if (args.length >= 2 && args[0].equalsIgnoreCase("activate")) {
             var opt = Implant.byId(args[1]);
             if (opt.isEmpty()) { plugin.reply(p, Result.fail("Unbekanntes Implantat: " + args[1])); return; }
-            plugin.reply(p, plugin.activate(p, opt.get()));
+            plugin.neuro().cast(p, opt.get(), args.length > 2 && args[2].equalsIgnoreCase("sneak"));
             return;
         }
         PlayerState s = plugin.state(p);
@@ -66,6 +65,7 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
         Result r;
         switch (args[0].toLowerCase(Locale.ROOT)) {
             case "therapy" -> r = Rules.therapy(s);
+            case "chips" -> { Chips.ensure(plugin, p); r = Result.ok("Chips geprueft."); }
             case "buy", "remove" -> {
                 var opt = args.length > 1 ? Implant.byId(args[1]) : java.util.Optional.<Implant>empty();
                 if (opt.isEmpty()) { plugin.reply(p, Result.fail("Implantat angeben, z. B. /ripperdoc buy sandevistan")); return; }
@@ -75,6 +75,15 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
         }
         plugin.reply(p, r);
         plugin.refresh(p);
+    }
+
+    private void guide(Player p, String[] args) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("get")) {
+            p.getInventory().addItem(Guide.create());
+            p.sendMessage(Component.text("Handbuch im Inventar.", NamedTextColor.GREEN));
+        } else {
+            p.openBook(Guide.create());
+        }
     }
 
     private void fixer(Player p, String[] args) {
@@ -92,24 +101,27 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
     private boolean admin(CommandSender sender, String[] args) {
         if (args.length >= 2 && args[0].equalsIgnoreCase("npc") && sender instanceof Player p) {
             String type = args[1].toLowerCase(Locale.ROOT);
+            if (type.equals("remove")) {
+                p.sendMessage(Component.text(plugin.removeNearbyNpcs(p) + " NPC(s) entfernt.", NamedTextColor.GREEN));
+                return true;
+            }
             if (!type.equals(CyberwarePlugin.NPC_RIPPERDOC) && !type.equals(CyberwarePlugin.NPC_FIXER)) return false;
-            p.getWorld().spawn(p.getLocation(), Villager.class, v -> {
-                v.customName(Component.text(type.equals("ripperdoc") ? "Ripperdoc" : "Fixer", NamedTextColor.AQUA));
-                v.setCustomNameVisible(true);
-                v.setAI(false);
-                v.setInvulnerable(true);
-                v.setPersistent(true);
-                v.setSilent(true);
-                v.getPersistentDataContainer().set(plugin.npcKey(), PersistentDataType.STRING, type);
-            });
+            plugin.spawnNpc(p.getLocation(), type);
             p.sendMessage(Component.text("NPC erstellt: " + type, NamedTextColor.GREEN));
+            return true;
+        }
+        if (args.length >= 2 && args[0].equalsIgnoreCase("spawner") && sender instanceof Player p) {
+            String type = args[1].toLowerCase(Locale.ROOT);
+            if (!type.equals(CyberwarePlugin.NPC_RIPPERDOC) && !type.equals(CyberwarePlugin.NPC_FIXER)) return false;
+            p.getInventory().addItem(ExtraItems.spawner(type));
+            p.sendMessage(Component.text("Spawner erhalten. Rechtsklick auf einen Block setzt den NPC.", NamedTextColor.GREEN));
             return true;
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
             Player target = plugin.getServer().getPlayerExact(args[1]);
             if (target == null) { sender.sendMessage("Spieler nicht online."); return true; }
             try { plugin.state(target).eddies += Integer.parseInt(args[2]); }
-            catch (NumberFormatException e) { sender.sendMessage("Ungültige Zahl."); return true; }
+            catch (NumberFormatException e) { sender.sendMessage("Ungueltige Zahl."); return true; }
             sender.sendMessage("Eddies vergeben.");
             return true;
         }
@@ -124,13 +136,14 @@ final class CyberCommands implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             options = switch (name) {
                 case "cyber" -> List.of("status", "activate");
-                case "ripperdoc" -> List.of("buy", "remove", "therapy");
+                case "ripperdoc" -> List.of("buy", "remove", "therapy", "chips");
                 case "fixer" -> List.of("accept", "complete");
-                case "cyberware" -> List.of("npc", "give");
+                case "cyberware" -> List.of("npc", "spawner", "give");
                 default -> List.of();
             };
         } else if (args.length == 2) {
-            if (name.equals("cyberware") && args[0].equalsIgnoreCase("npc")) options = List.of("ripperdoc", "fixer");
+            if (name.equals("cyberware") && args[0].equalsIgnoreCase("npc")) options = List.of("ripperdoc", "fixer", "remove");
+            else if (name.equals("cyberware") && args[0].equalsIgnoreCase("spawner")) options = List.of("ripperdoc", "fixer");
             else if (name.equals("cyber") || name.equals("ripperdoc"))
                 options = Arrays.stream(Implant.values()).map(Implant::id).toList();
         }

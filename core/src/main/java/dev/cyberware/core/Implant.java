@@ -10,10 +10,10 @@ import static dev.cyberware.core.EffectKey.*;
 /** Die 9 Implantate: 3 Körperteile mit je 3 Upgrades. Werte sind bewusst moderat (Vanilla-PvP bleibt Vanilla). */
 public enum Implant {
     // ---- Arme ----
-    MANTIS_BLADES(BodyPart.ARMS, "Mantis-Klingen", 4, 400, 12,
+    MANTIS_BLADES(BodyPart.ARMS, "Mantis Blades", 4, 400, 12,
             "+2 Angriffsschaden im Nahkampf.",
             List.of(new AttrMod(ATTACK_DAMAGE, 2.0)), List.of(), 0, 0, false, false),
-    GORILLA_ARMS(BodyPart.ARMS, "Gorilla-Arme", 5, 600, 15,
+    GORILLA_ARMS(BodyPart.ARMS, "Gorilla Arms", 5, 600, 15,
             "+1 Angriffsschaden und starker Rückstoß.",
             List.of(new AttrMod(ATTACK_DAMAGE, 1.0), new AttrMod(ATTACK_KNOCKBACK, 1.0)), List.of(), 0, 0, false, false),
     BERSERK(BodyPart.ARMS, "Berserk", 4, 500, 14,
@@ -22,25 +22,25 @@ public enum Implant {
             60, 3, false, false),
 
     // ---- Skelett ----
-    TITANIUM_BONES(BodyPart.SKELETON, "Titan-Knochen", 3, 350, 8,
+    TITANIUM_BONES(BodyPart.SKELETON, "Titanium Frame", 3, 350, 8,
             "+2 Herzen maximale Gesundheit, +2 Rüstung.",
             List.of(new AttrMod(MAX_HEALTH, 4.0), new AttrMod(ARMOR, 2.0)), List.of(), 0, 0, false, false),
-    REINFORCED_TENDONS(BodyPart.SKELETON, "Verstärkte Sehnen", 3, 300, 8,
+    REINFORCED_TENDONS(BodyPart.SKELETON, "Strider Tendons", 3, 300, 8,
             "+0,4 Angriffsgeschwindigkeit.",
             List.of(new AttrMod(ATTACK_SPEED, 0.4)), List.of(), 0, 0, false, false),
-    FORTIFIED_ANKLES(BodyPart.SKELETON, "Gepanzerte Knöchel", 2, 250, 6,
+    FORTIFIED_ANKLES(BodyPart.SKELETON, "Kinetic Ankles", 2, 250, 6,
             "+4 Blöcke sichere Fallhöhe, etwas höhere Sprünge.",
             List.of(new AttrMod(SAFE_FALL_DISTANCE, 4.0), new AttrMod(JUMP_STRENGTH, 0.06)), List.of(), 0, 0, false, false),
 
     // ---- Gehirn ----
-    KIROSHI_OPTICS(BodyPart.BRAIN, "Kiroshi-Optik", 2, 300, 5,
+    KIROSHI_OPTICS(BodyPart.BRAIN, "Kiroshi Optics", 2, 300, 5,
             "Passiv: Nachtsicht.",
             List.of(), List.of(), 0, 0, true, false),
     SANDEVISTAN(BodyPart.BRAIN, "Sandevistan", 5, 800, 20,
             "Aktiv: 6 s Geschwindigkeit II und Eile II, danach Hunger. Kostet 4 Menschlichkeit, 45 s Abklingzeit.",
             List.of(), List.of(new EffectSpec(SPEED, 120, 1), new EffectSpec(HASTE, 120, 1), new EffectSpec(HUNGER, 200, 1)),
             45, 4, false, false),
-    NEURO_PUMP(BodyPart.BRAIN, "Neuro-Pumpe", 3, 450, 8,
+    NEURO_PUMP(BodyPart.BRAIN, "Synapse Pump", 3, 450, 8,
             "Heilt 1 Herz pro getötetem Monster.",
             List.of(), List.of(), 0, 0, false, true);
 

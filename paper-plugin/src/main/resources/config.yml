@@ -1,0 +1,22 @@
+# Cyberware
+# Resource Pack mit eigenen Item-Texturen. Das Repository muss oeffentlich sein,
+# damit der Link ohne Login funktioniert. Leer lassen = keine eigenen Texturen.
+resource-pack:
+  url: "https://github.com/egg-archlikeschicken/cybercraft/raw/main/resourcepack/Cyberware-Pack.zip"
+  sha1: "a2d4596c4cd1d26a588a4c29b8e886874dfd7586"
+  force: false
+duel:
+  time-limit-seconds: 300
+  challenge-expire-seconds: 30
+# Wird von /duel arena create gesetzt
+arena:
+  world: ""
+  x: 0.5
+  y: 65.0
+  z: 0.5
+# Beim ersten Start automatisch Arena und NPCs einrichten
+auto-setup:
+  arena: true
+  npcs: true
+npc:
+  spawned: false

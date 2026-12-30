@@ -13,6 +13,8 @@ public final class PlayerState {
     public int eddies = Rules.START_EDDIES;
     public boolean jobActive;
     public int jobKills;
+    public int wins;
+    public int losses;
     /** Nicht persistiert: Ende der Abklingzeit in Millisekunden. */
     public final Map<Implant, Long> cooldownEnd = new EnumMap<>(Implant.class);
 
